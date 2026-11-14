@@ -63,7 +63,6 @@ holds implementation.
 ## Working Rules
 
 - Preserve the local-first MVP intent.
-- Keep `CLAUDE.md` and `AGENTS.md` aligned.
 - Do not commit secrets or local data.
 - Use Prisma migrations for schema changes.
 - Keep calculator formulas documented and tested.
@@ -81,8 +80,5 @@ npm run lint
 npm run build
 ```
 
-When database behavior changes, also run:
-
-```powershell
-npm run db:migrate
-```
+Schema changes go through a Prisma migration. `npm run db:migrate` (`prisma migrate dev`) changes the
+local database, so it is not a verification step: run it only when the schema change is the task.
